@@ -1,0 +1,83 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile authenticated with Google",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "User Firebase Auth UID"
+        },
+        "email": {
+          "type": "string",
+          "description": "User Google email address"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User Google display name"
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "User Google avatar image URL"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp"
+        }
+      },
+      "required": ["userId", "email"]
+    },
+    "DiaryBackup": {
+      "title": "DiaryBackup",
+      "description": "Cloud backup metadata for user diary entries",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Backup record document ID"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Owner user UID"
+        },
+        "pageCount": {
+          "type": "integer",
+          "description": "Number of pages in the diary"
+        },
+        "lastSyncTimestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of the last sync"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp"
+        }
+      },
+      "required": ["id", "userId", "pageCount"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile document owned by the authenticated user"
+    },
+    "/users/{userId}/backups/{backupId}": {
+      "schema": "DiaryBackup",
+      "description": "Diary backup records for the authenticated user"
+    }
+  }
+}

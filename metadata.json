@@ -1,0 +1,8 @@
+{
+  "name": "Rene's Chaos",
+  "description": "Ein elegantes, KI-gestütztes digitales Tagebuch mit realistischer Handschrift-Animation, Sprachsteuerung und persönlicher Lebensbegleitung durch Gemini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
